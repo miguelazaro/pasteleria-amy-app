@@ -1,10 +1,16 @@
 import { Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { useState } from "react";
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function PaymentMethodScreen() {
-  const [selected, setSelected] = useState("credit");
+  const [selected, setSelected] = useState<string | null>(null);
 
   const methods = [
     {
@@ -36,59 +42,75 @@ export default function PaymentMethodScreen() {
     },
   ];
 
+  const canContinue = Boolean(selected);
+
   return (
     <View className="flex-1 bg-[#fff7ed] pt-12">
       {/* HEADER */}
       <View className="flex-row items-center px-5 mb-6">
-        <TouchableOpacity onPress={() => router.push("/(screens)/SelectAddress")}>
+        <TouchableOpacity onPress={() => router.replace("/schedule")}>
           <Feather name="chevron-left" size={28} color="#E91E63" />
         </TouchableOpacity>
 
         <Text className="text-2xl font-bold text-gray-800 ml-3">
-          Payment method
+          Método de pago
         </Text>
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} className="px-5">
         <Text className="text-gray-600 text-lg mb-4">
-          Select payment method
+          Selecciona un método de pago
         </Text>
 
-        {methods.map((method) => (
-          <TouchableOpacity
-            key={method.id}
-            onPress={() => setSelected(method.id)}
-            className="flex-row items-center justify-between bg-white rounded-2xl shadow p-4 mb-4"
-          >
-            {/* Left side: image + name */}
-            <View className="flex-row items-center">
-              <Image
-                source={{ uri: method.image }}
-                className="w-10 h-10 mr-4"
-                resizeMode="contain"
-              />
-              <Text className="text-gray-800 text-lg font-medium">
-                {method.name}
-              </Text>
-            </View>
+        {methods.map((method) => {
+          const active = selected === method.id;
 
-            {/* Radio button */}
-            <View
-              className={`w-6 h-6 rounded-full border-2 ${
-                selected === method.id ? "border-[#E07B39]" : "border-gray-400"
-              } items-center justify-center`}
+          return (
+            <TouchableOpacity
+              key={method.id}
+              onPress={() => setSelected(method.id)}
+              className={`flex-row items-center justify-between bg-white rounded-2xl shadow p-4 mb-4 ${
+                active ? "border-2 border-amy-morado" : ""
+              }`}
             >
-              {selected === method.id && (
-                <View className="w-3 h-3 rounded-full bg-[#E07B39]" />
-              )}
-            </View>
-          </TouchableOpacity>
-        ))}
+              {/* Left side */}
+              <View className="flex-row items-center">
+                <Image
+                  source={{ uri: method.image }}
+                  className="w-10 h-10 mr-4"
+                  resizeMode="contain"
+                />
+                <Text className="text-gray-800 text-lg font-medium">
+                  {method.name}
+                </Text>
+              </View>
 
-        {/* CONTINUE BUTTON */}
-        <TouchableOpacity className="bg-amy-morado w-full py-4 rounded-2xl mt-6 shadow-lg shadow-amy-morado/30 active:opacity-90">
+              {/* Radio */}
+              <View
+                className={`w-6 h-6 rounded-full border-2 ${
+                  active ? "border-amy-morado" : "border-gray-400"
+                } items-center justify-center`}
+              >
+                {active && (
+                  <View className="w-3 h-3 rounded-full bg-amy-morado" />
+                )}
+              </View>
+            </TouchableOpacity>
+          );
+        })}
+
+        {/* CONTINUE */}
+        <TouchableOpacity
+          disabled={!canContinue}
+          onPress={() => router.push("/(screens)/confirm-order")}
+          className={`w-full py-4 rounded-2xl mt-6 ${
+            canContinue
+              ? "bg-amy-morado"
+              : "bg-gray-300"
+          }`}
+        >
           <Text className="text-white text-center text-xl font-bold">
-            Continue
+            Continuar
           </Text>
         </TouchableOpacity>
 

@@ -135,7 +135,21 @@ export default function HomeScreen() {
                             img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
                         },
                     ].map((cake, idx) => (
-                        <View key={idx} className="mr-4 bg-white rounded-xl shadow p-3">
+                        <TouchableOpacity
+                            key={idx}
+                            className="mr-4 bg-white rounded-xl shadow p-3"
+                            onPress={() =>
+                                router.push({
+                                    pathname: "/product-detail",
+                                    params: {
+                                        name: cake.name,
+                                        price: cake.price,
+                                        rating: cake.rating,
+                                        img: cake.img,
+                                    },
+                                })
+                            }
+                        >
                             <Image
                                 source={{ uri: cake.img }}
                                 className="w-40 h-36 rounded-lg"
@@ -143,54 +157,13 @@ export default function HomeScreen() {
                             <Text className="mt-2 font-semibold text-gray-800">
                                 {cake.name}
                             </Text>
-                            <Text className="text-yellow-500 text-sm">⭐ {cake.rating}</Text>
+                            <Text className="text-yellow-500 text-sm">
+                                ⭐ {cake.rating}
+                            </Text>
                             <Text className="text-amy-morado text-lg font-bold mt-1">
                                 {cake.price}
                             </Text>
-                        </View>
-                    ))}
-                </ScrollView>
-
-                {/* SPECIALITY */}
-                <View className="flex-row justify-between items-center mt-7">
-                    <Text className="font-bold text-lg text-gray-800">
-                        Our Speciality
-                    </Text>
-                    <Text className="text-amy-morado font-semibold">View all</Text>
-                </View>
-
-                <ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    className="mt-4 flex-row"
-                >
-                    {[
-                        {
-                            name: "Vanilla cupcakes",
-                            price: "$20.00",
-                            rating: "3.0 | 55 review",
-                            img: "https://images.unsplash.com/photo-1602471614509-05ddb160f5f6",
-                        },
-                        {
-                            name: "Orange cake",
-                            price: "$15.00",
-                            rating: "4.0 | 25 review",
-                            img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587",
-                        },
-                    ].map((item, idx) => (
-                        <View key={idx} className="mr-4 bg-white rounded-xl shadow p-3">
-                            <Image
-                                source={{ uri: item.img }}
-                                className="w-40 h-36 rounded-lg"
-                            />
-                            <Text className="mt-2 font-semibold text-gray-800">
-                                {item.name}
-                            </Text>
-                            <Text className="text-yellow-500 text-sm">⭐ {item.rating}</Text>
-                            <Text className="text-amy-morado text-lg font-bold mt-1">
-                                {item.price}
-                            </Text>
-                        </View>
+                        </TouchableOpacity>
                     ))}
                 </ScrollView>
 
@@ -221,7 +194,21 @@ export default function HomeScreen() {
                             img: "https://images.unsplash.com/photo-1587668178277-aa2dc0cc5b37",
                         },
                     ].map((item, idx) => (
-                        <View key={idx} className="mr-4 bg-white rounded-xl shadow p-3">
+                        <TouchableOpacity
+                            key={idx}
+                            className="mr-4 bg-white rounded-xl shadow p-3"
+                            onPress={() =>
+                                router.push({
+                                    pathname: "/product-detail",
+                                    params: {
+                                        name: item.name,
+                                        price: item.price,
+                                        rating: item.rating,
+                                        img: item.img,
+                                    },
+                                })
+                            }
+                        >
                             <Image
                                 source={{ uri: item.img }}
                                 className="w-40 h-36 rounded-lg"
@@ -229,11 +216,13 @@ export default function HomeScreen() {
                             <Text className="mt-2 font-semibold text-gray-800">
                                 {item.name}
                             </Text>
-                            <Text className="text-yellow-500 text-sm">⭐ {item.rating}</Text>
+                            <Text className="text-yellow-500 text-sm">
+                                ⭐ {item.rating}
+                            </Text>
                             <Text className="text-amy-morado text-lg font-bold mt-1">
                                 {item.price}
                             </Text>
-                        </View>
+                        </TouchableOpacity>
                     ))}
                 </ScrollView>
             </ScrollView>
