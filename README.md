@@ -1,50 +1,38 @@
-# Welcome to your Expo app 👋
+# Pastelería Amy — App móvil
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil de pedidos para una pastelería, hecha con React Native y Expo.
 
-## Get started
+El proyecto se desarrolló para un cliente que buscaba vender sus pasteles desde una app. Quedó detenido en la fase de desarrollo: el cliente dejó de dar seguimiento y no llegó a publicarse en las tiendas.
 
-1. Install dependencies
+## Qué incluye
 
-   ```bash
-   npm install
-   ```
+**Registro y acceso** — onboarding, alta de cuenta, inicio de sesión y verificación por código OTP.
 
-2. Start the app
+**Catálogo** — pantalla principal con carrusel, categorías y detalle de producto.
 
-   ```bash
-   npx expo start
-   ```
+**Pedido** — configurador de pastel, carrito, selección de dirección, agenda de entrega, método de pago y confirmación.
 
-In the output, you'll find options to open the app in a
+**Cuenta** — perfil, historial de pedidos y notificaciones.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Son 21 pantallas y 26 componentes.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Stack
 
-## Get a fresh project
+- React Native 0.81 con Expo 54
+- expo-router para el ruteo por archivos
+- NativeWind (Tailwind) para los estilos
+- React Navigation para los tabs
+- Reanimated para animaciones y carrusel
 
-When you're ready, run:
+## Cómo correrlo
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Se abre con la app de Expo Go en el teléfono, o en un emulador de Android o iOS.
 
-## Learn more
+## Autoría
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Las pantallas y la interfaz las desarrollé yo. El proyecto se trabajó junto con [@J0SU3-52](https://github.com/J0SU3-52), y el repositorio original está en su cuenta.
